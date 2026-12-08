@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Offline-friendly authorised gift-card security assessment workspace">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>Gift Card Security Assessment</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">GC</div><div><strong>Security Assessment</strong><small>Authorised testing workspace</small></div></div>
+  <button id="installBtn" class="btn subtle" hidden>Install app</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">PRODUCTION TEST · SAFETY FIRST</div>
+    <h1>Gift-card security<br>assessment</h1>
+    <p>Plan, record and report an approved assessment. This app does not scan systems or send requests.</p>
+    <div class="status-row"><span class="dot"></span><span id="safetyStatus">Safety controls not configured</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="scope">Scope & safety</button>
+    <button class="tab" data-tab="checks">Test checklist</button>
+    <button class="tab" data-tab="findings">Findings</button>
+    <button class="tab" data-tab="report">Report</button>
+  </nav>
+
+  <section id="overview" class="panel active">
+    <div class="section-head"><div><div class="eyebrow">ASSESSMENT</div><h2>Progress at a glance</h2></div><span class="pill">Local device only</span></div>
+    <div class="stats">
+      <div class="stat"><strong id="doneCount">0</strong><span>Checks complete</span></div>
+      <div class="stat"><strong id="findingCount">0</strong><span>Findings logged</span></div>
+      <div class="stat"><strong id="logCount">0</strong><span>Test notes</span></div>
+    </div>
+    <div class="card">
+      <h3>Assessment details</h3>
+      <label>Assessment name<input id="assessmentName" placeholder="e.g. Gift card API review"></label>
+      <label>Owner / team<input id="owner" placeholder="Name or team"></label>
+      <label>Approved test window<input id="window" placeholder="e.g. 10 Dec, 9:00–11:00 AEDT"></label>
+      <button class="btn primary full" id="saveOverview">Save assessment details</button>
+    </div>
+    <div class="notice"><strong>Production reminder</strong><p>Use only named, approved test accounts and test gift-card identifiers. Never enumerate customer cards, expose customer data, redeem real value, or disable fraud monitoring. Stop immediately if unexpected customer impact occurs.</p></div>
+  </section>
+
+  <section id="scope" class="panel">
+    <div class="section-head"><div><div class="eyebrow">GUARDRAILS</div><h2>Scope & safety controls</h2></div></div>
+    <div class="card">
+      <label>Approved base URL / host<input id="host" placeholder="https://test.example.com"></label>
+      <label>Approved test account references<textarea id="accounts" rows="2" placeholder="One approved test account reference per line. Do not enter passwords or tokens."></textarea></label>
+      <label>Approved test gift-card IDs<textarea id="cardIds" rows="2" placeholder="One approved synthetic/test ID per line. Never enter customer card numbers."></textarea></label>
+      <div class="grid2">
+        <label>Request ceiling<input id="requestLimit" type="number" min="1" max="30" value="10"></label>
+        <label>Minimum delay (seconds)<input id="delay" type="number" min="2" value="2"></label>
+      </div>
+      <label class="checkline"><input type="checkbox" id="approval"> Written approval and test window confirmed</label>
+      <label class="checkline"><input type="checkbox" id="monitoring"> Monitoring / incident contact notified</label>
+      <label class="checkline"><input type="checkbox" id="killSwitch"> Kill switch and stop procedure confirmed</label>
+      <button class="btn primary full" id="saveScope">Save safety scope</button>
+      <div id="scopeMessage" class="small muted">The app records guardrails only; it does not validate ownership or connect to the target.</div>
+    </div>
+    <div class="notice danger"><strong>Hard stop conditions</strong><p>Stop if the host is outside written scope, a test ID is not approved, rate limits are reached, customer data appears, monitoring alerts unexpectedly, or service stability changes.</p></div>
+  </section>
+
+  <section id="checks" class="panel">
+    <div class="section-head"><div><div class="eyebrow">WORKSTREAMS</div><h2>Test checklist</h2></div><span class="pill" id="checkProgress">0 / 0</span></div>
+    <div id="checkGroups"></div>
+    <div class="card">
+      <h3>Assessment notes</h3>
+      <textarea id="testNote" rows="3" placeholder="Record a low-impact observation, test reference, timestamp and outcome. Do not paste secrets or customer data."></textarea>
+      <button class="btn primary full" id="addNote">Add note to test log</button>
+      <div id="notesList"></div>
+    </div>
+  </section>
+
+  <section id="findings" class="panel">
+    <div class="section-head"><div><div class="eyebrow">ISSUES & EVIDENCE</div><h2>Findings register</h2></div></div>
+    <div class="card">
+      <label>Finding title<input id="findingTitle" placeholder="e.g. Missing per-account throttling"></label>
+      <label>Severity<select id="severity"><option>Informational</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></label>
+      <label>Area<select id="area"><option>Enumeration resistance</option><option>PIN security</option><option>API access control</option><option>Rate limiting</option><option>Account security</option><option>Redemption integrity</option><option>Data protection</option><option>Monitoring</option><option>Other</option></select></label>
+      <label>Evidence / observed behaviour<textarea id="evidence" rows="3" placeholder="Describe the observation without including credentials, tokens, full card numbers or personal data."></textarea></label>
+      <label>Recommended remediation<textarea id="remediation" rows="3" placeholder="What should the system owner change?"></textarea></label>
+      <button class="btn primary full" id="addFinding">Save finding</button>
+    </div>
+    <div id="findingsList"></div>
+  </section>
+
+  <section id="report" class="panel">
+    <div class="section-head"><div><div class="eyebrow">DELIVERABLE</div><h2>Assessment report</h2></div></div>
+    <div class="card">
+      <p class="muted">Generate a report from the information stored on this device. Review it before sharing and remove any sensitive material.</p>
+      <label>Executive summary<textarea id="summary" rows="4" placeholder="Summarise scope, approach, overall risk and key outcomes."></textarea></label>
+      <label>Limitations / exclusions<textarea id="limitations" rows="3" placeholder="List systems not tested, unavailable evidence, or constraints."></textarea></label>
+      <button class="btn primary full" id="exportReport">Export report (.txt)</button>
+      <button class="btn secondary full" id="backupData">Export app backup (.json)</button>
+      <label class="file-label">Import app backup (.json)<input id="importData" type="file" accept="application/json"></label>
+      <button class="btn danger full" id="clearData">Erase all locally stored assessment data</button>
+      <p class="tiny">Data is saved in this browser on this device. It is not encrypted by this app and is not synchronised. Do not store passwords, API keys, payment data or customer personal information.</p>
+    </div>
+  </section>
+</main>
+<footer>Built for authorised defensive assessment · No network testing functionality</footer>
+<script src="app.js"></script>
+</body>
+</html>

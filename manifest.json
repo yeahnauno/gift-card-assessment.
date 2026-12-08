@@ -1,0 +1,11 @@
+{
+  "name": "Gift Card Security Assessment",
+  "short_name": "GC Assessment",
+  "description": "Offline-friendly authorised gift-card security assessment workspace",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "orientation": "portrait"
+}
